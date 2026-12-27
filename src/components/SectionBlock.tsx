@@ -49,6 +49,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
   const meta = SECTION_LABELS[sectionKey];
   const [lead, ...rest] = articles;
   if (!lead) return null;
+  const sideRest = rest.slice(0, 3);
 
   const isSaved = (id: string) => savedIds.includes(id);
 
@@ -75,7 +76,8 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
               <EditorialImage
                 src={lead.image}
                 alt={lead.imageAlt}
-                aspectClassName="aspect-[16/10] w-full"
+                aspectClassName="aspect-[16/9] w-full"
+                imgClassName="object-cover object-center"
                 tone="crimson"
                 fallbackLabel={lead.title}
               />
@@ -103,7 +105,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
           </article>
 
           <div className="md:col-span-5 flex flex-col justify-between gap-4">
-            {rest.map((item, idx) => (
+            {sideRest.map((item, idx) => (
               <article
                 key={item.id}
                 className="group bg-white/95 rounded-lg border border-[#E6DCE2] p-4 hover:border-[#BA0055]/40 transition-colors"
@@ -131,6 +133,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
             ))}
           </div>
         </div>
+
         <AmazighDivider className="mt-6" />
       </section>
     );
@@ -146,7 +149,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {articles.map((item, idx) => (
+          {articles.slice(0, 4).map((item, idx) => (
             <article
               key={item.id}
               className="group relative bg-white border border-[#E6DCE2] rounded-xl overflow-hidden flex flex-col hover:border-[#BA0055]/45 transition-colors"
@@ -159,7 +162,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
                 <EditorialImage
                   src={getCardImage(sectionKey, item, idx)}
                   alt={item.imageAlt}
-                  aspectClassName="aspect-[16/10] w-full"
+                  aspectClassName="aspect-[16/9] w-full"
                   imgClassName="object-cover object-center"
                   tone={item.accentTone}
                   fallbackLabel={item.kicker}
@@ -225,7 +228,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
               <EditorialImage
                 src={getCardImage(sectionKey, lead, 0)}
                 alt={lead.imageAlt}
-                aspectClassName="aspect-[16/10] md:aspect-auto md:h-full min-h-[240px]"
+                aspectClassName="aspect-[16/9] md:aspect-auto md:h-full min-h-[240px]"
                 imgClassName="object-cover object-center"
                 tone={lead.accentTone}
                 fallbackLabel={lead.title}
@@ -270,7 +273,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
 
         {/* 3-Column Photo Strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {rest.map((item, idx) => (
+          {sideRest.map((item, idx) => (
             <article
               key={item.id}
               className="group relative bg-white border border-[#E6DCE2] rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#BA0055]/45 transition-colors"
@@ -283,7 +286,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
                 <EditorialImage
                   src={getCardImage(sectionKey, item, idx + 1)}
                   alt={item.imageAlt}
-                  aspectClassName="aspect-[16/10] w-full"
+                  aspectClassName="aspect-[16/9] w-full"
                   imgClassName="object-cover object-center"
                   tone={item.accentTone}
                   fallbackLabel={item.kicker}
@@ -391,7 +394,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
 
         {/* 3 Stacked Horizontal Photo Thumbnail Cards */}
         <div className="md:col-span-5 flex flex-col justify-between gap-3.5">
-          {rest.map((item, idx) => (
+          {sideRest.map((item, idx) => (
             <article
               key={item.id}
               className="group relative flex-1 bg-white border border-[#E6DCE2] rounded-xl p-3 flex items-center gap-3.5 hover:border-[#BA0055]/45 transition-colors"
@@ -405,7 +408,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
                   <EditorialImage
                     src={getCardImage(sectionKey, item, idx + 1)}
                     alt={item.imageAlt}
-                    aspectClassName="aspect-[4/3] w-full"
+                    aspectClassName="aspect-[16/9] w-full"
                     imgClassName="object-cover object-center"
                     tone={item.accentTone}
                     fallbackLabel={item.kicker}

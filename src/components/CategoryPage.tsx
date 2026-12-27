@@ -416,35 +416,39 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {ordered.map((item) => (
+              {ordered.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="group bg-white border border-[#E6DCE2] rounded-xl p-6 hover:border-[#BA0055]/50 transition-colors flex flex-col justify-between"
+                  className="group bg-white border border-[#E6DCE2] rounded-xl overflow-hidden hover:border-[#BA0055]/50 transition-colors flex flex-col justify-between"
                 >
                   <button
                     type="button"
                     onClick={() => onSelectChronique(item)}
                     className="text-right flex flex-col h-full cursor-pointer"
                   >
-                    <div className="flex items-center gap-2 text-xs text-[#8C072F] font-semibold mb-3">
-                      <span>{item.columnName}</span>
-                      <span aria-hidden="true" className="text-[#C8B4BE]">·</span>
-                      <span className="text-[#6E5663] font-normal">{item.date}</span>
-                    </div>
-                    <h2
-                      className="text-2xl font-bold text-[#210C17] leading-snug group-hover:text-[#BA0055] transition-colors"
-                      style={{ fontFamily: 'var(--font-editorial)' }}
-                    >
-                      «{item.title}»
-                    </h2>
-                    <p className="text-sm text-[#6E5663] mt-3 leading-relaxed">
-                      {item.excerpt}
-                    </p>
-                    <div className="mt-auto pt-5 border-t border-[#E6DCE2] flex items-center gap-3 w-full">
-                      <span className="h-10 w-10 rounded-full matya-gradient text-white text-xs font-extrabold flex items-center justify-center shrink-0">
-                        {item.authorInitials}
-                      </span>
-                      <div className="min-w-0">
+                    <EditorialImage
+                      src={item.image || SECTION_PHOTO_FALLBACK.celebrities[idx % SECTION_PHOTO_FALLBACK.celebrities.length]}
+                      alt={`${item.author} - ${item.columnName}`}
+                      aspectClassName="aspect-[16/9] w-full"
+                      imgClassName="object-cover object-center"
+                      tone="plum"
+                    />
+                    <div className="p-5 flex-1 flex flex-col">
+                      <div className="flex items-center gap-2 text-xs text-[#8C072F] font-semibold mb-2">
+                        <span>{item.columnName}</span>
+                        <span aria-hidden="true" className="text-[#C8B4BE]">·</span>
+                        <span className="text-[#6E5663] font-normal">{item.date}</span>
+                      </div>
+                      <h2
+                        className="text-xl font-bold text-[#210C17] leading-snug group-hover:text-[#BA0055] transition-colors"
+                        style={{ fontFamily: 'var(--font-editorial)' }}
+                      >
+                        «{item.title}»
+                      </h2>
+                      <p className="text-sm text-[#6E5663] mt-2.5 leading-relaxed line-clamp-2">
+                        {item.excerpt}
+                      </p>
+                      <div className="mt-auto pt-4 border-t border-[#E6DCE2] w-full">
                         <p className="text-sm font-bold text-[#210C17] truncate">{item.author}</p>
                         <p className="text-[11px] text-[#6E5663] truncate">{item.authorRole}</p>
                       </div>
@@ -680,7 +684,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                         <EditorialImage
                           src={article.image}
                           alt={article.imageAlt}
-                          aspectClassName="aspect-[16/10] w-full"
+                          aspectClassName="aspect-[16/9] w-full"
                           imgClassName="object-cover object-center"
                           tone={article.accentTone}
                           fallbackLabel={article.kicker}

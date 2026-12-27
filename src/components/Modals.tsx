@@ -147,7 +147,8 @@ export const ArticleReaderModal: React.FC<{
               <EditorialImage
                 src={article.image}
                 alt={article.imageAlt}
-                aspectClassName="aspect-[16/10] w-full rounded-lg overflow-hidden"
+                aspectClassName="aspect-[16/9] w-full rounded-lg overflow-hidden"
+                imgClassName="object-cover object-center"
                 tone={article.accentTone}
               />
               <figcaption className="text-xs text-[#6E5663] mt-2">

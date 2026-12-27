@@ -26,6 +26,43 @@ const WeatherIcon: React.FC<{
   }
 };
 
+const SocialLogo: React.FC<{ id: string }> = ({ id }) => {
+  switch (id) {
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'youtube':
+      return (
+        <svg viewBox="0 0 24 24" className="w-[19px] h-[19px] fill-current" aria-hidden="true">
+          <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95C1.96 8.9 1.96 12 1.96 12s0 3.1.46 4.81a2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95c.46-1.71.46-4.81.46-4.81s0-3.1-.46-4.81ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z" />
+        </svg>
+      );
+    case 'tiktok':
+      return (
+        <svg viewBox="0 0 24 24" className="w-[17px] h-[17px] fill-current" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14C11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className="w-[16px] h-[16px] fill-current" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+        </svg>
+      );
+  }
+};
+
 export const WeatherSocialSidebar: React.FC<{
   onSocialFollow: (name: string) => void;
 }> = ({ onSocialFollow }) => {
@@ -159,25 +196,30 @@ export const WeatherSocialSidebar: React.FC<{
                 key={ch.id}
                 className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-[#210C17]">
-                      {ch.name}
-                    </span>
-                    <span className="text-[11px] text-[#6E5663] tabular-nums">
-                      {ch.followers}
-                    </span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="h-9 w-9 rounded-lg matya-gradient text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <SocialLogo id={ch.id} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-[#210C17]">
+                        {ch.name}
+                      </span>
+                      <span className="text-[11px] text-[#6E5663] truncate" dir="ltr">
+                        {ch.handle}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#6E5663] truncate mt-0.5">
+                      {ch.description}
+                    </p>
                   </div>
-                  <p className="text-xs text-[#6E5663] truncate mt-0.5">
-                    {ch.description}
-                  </p>
                 </div>
                 {ch.url ? (
                   <a
                     href={ch.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1 transition-colors bg-[#2C101F] text-white hover:bg-[#BA0055]"
+                    className="px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1 transition-opacity matya-gradient text-white hover:opacity-90"
                   >
                     <span>زيارة</span>
                     <ExternalLink className="w-3 h-3" />
@@ -198,10 +240,7 @@ export const WeatherSocialSidebar: React.FC<{
                         تمت المتابعة
                       </>
                     ) : (
-                      <>
-                        تابعي
-                        <ExternalLink className="w-3 h-3" />
-                      </>
+                      <span>قريباً</span>
                     )}
                   </button>
                 )}

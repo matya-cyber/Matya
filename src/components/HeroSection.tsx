@@ -283,7 +283,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         <EditorialImage
                           src={article.image}
                           alt={article.imageAlt}
-                          aspectClassName="aspect-[16/10] w-full"
+                          aspectClassName="aspect-[16/9] w-full"
                           imgClassName="object-cover object-center"
                           tone={article.accentTone}
                           fallbackLabel={article.kicker}

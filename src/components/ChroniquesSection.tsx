@@ -58,10 +58,10 @@ export const ChroniquesSection: React.FC<ChroniquesSectionProps> = ({
                 {/* Larger Portrait Editorial Image Frame */}
                 <div className="relative w-full overflow-hidden bg-[#2C101F]">
                   <EditorialImage
-                    src={COLUMNIST_IMAGES[idx % COLUMNIST_IMAGES.length]}
+                    src={item.image || COLUMNIST_IMAGES[idx % COLUMNIST_IMAGES.length]}
                     alt={`${item.author} - ${item.columnName}`}
-                    aspectClassName="aspect-[4/5] w-full"
-                    imgClassName="object-cover object-top"
+                    aspectClassName="aspect-[16/9] w-full"
+                    imgClassName="object-cover object-center"
                     tone={COLUMNIST_TONES[idx % COLUMNIST_TONES.length]}
                     fallbackLabel={item.authorInitials}
                   />
