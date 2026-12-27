@@ -427,10 +427,10 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                     className="text-right flex flex-col h-full cursor-pointer"
                   >
                     <EditorialImage
-                      src={item.image || SECTION_PHOTO_FALLBACK.celebrities[idx % SECTION_PHOTO_FALLBACK.celebrities.length]}
+                      src={item.image || `/assets/images/chroniques/writer_${String((idx % 10) + 1).padStart(2, '0')}.jpg`}
                       alt={`${item.author} - ${item.columnName}`}
-                      aspectClassName="aspect-[16/9] w-full"
-                      imgClassName="object-cover object-center"
+                      aspectClassName="aspect-[4/5] w-full"
+                      imgClassName="object-cover object-top"
                       tone="plum"
                     />
                     <div className="p-5 flex-1 flex flex-col">

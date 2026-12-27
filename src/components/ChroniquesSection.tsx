@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChroniqueItem, CHRONIQUES, IMAGES } from '../data/matyaData';
+import { ChroniqueItem, CHRONIQUES } from '../data/matyaData';
 import { ARCHIVE_EXTRA_CHRONIQUES } from '../data/archiveExtras';
 import { AmazighDivider, EditorialImage, SectionHeading } from './EditorialMedia';
 
@@ -8,12 +8,12 @@ interface ChroniquesSectionProps {
 }
 
 const COLUMNIST_IMAGES = [
-  IMAGES.celebrities,
-  IMAGES.society,
-  IMAGES.fashion,
-  IMAGES.amazigh,
-  IMAGES.hero,
-  IMAGES.artCulture,
+  '/assets/images/chroniques/writer_01.jpg',
+  '/assets/images/chroniques/writer_02.jpg',
+  '/assets/images/chroniques/writer_03.jpg',
+  '/assets/images/chroniques/writer_04.jpg',
+  '/assets/images/chroniques/writer_05.jpg',
+  '/assets/images/chroniques/writer_06.jpg',
 ];
 
 const COLUMNIST_TONES: Array<'plum' | 'magenta' | 'crimson' | 'stone' | 'terracotta'> = [
@@ -55,19 +55,15 @@ export const ChroniquesSection: React.FC<ChroniquesSectionProps> = ({
                 onClick={() => onSelectChronique(item)}
                 className="text-right flex flex-col h-full cursor-pointer"
               >
-                {/* Larger Portrait Editorial Image Frame */}
-                <div className="relative w-full overflow-hidden bg-[#2C101F]">
+                {/* 4:5 (1080x1350) B&W Writer Portrait on Mauve Background */}
+                <div className="relative w-full overflow-hidden bg-[#340E24]">
                   <EditorialImage
                     src={item.image || COLUMNIST_IMAGES[idx % COLUMNIST_IMAGES.length]}
                     alt={`${item.author} - ${item.columnName}`}
-                    aspectClassName="aspect-[16/9] w-full"
-                    imgClassName="object-cover object-center"
+                    aspectClassName="aspect-[4/5] w-full"
+                    imgClassName="object-cover object-top"
                     tone={COLUMNIST_TONES[idx % COLUMNIST_TONES.length]}
                     fallbackLabel={item.authorInitials}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#190611]/70 via-transparent to-transparent"
                   />
                 </div>
 

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "writer_01",
+    "card": "/assets/images/chroniques/writer_01.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_01_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_02",
+    "card": "/assets/images/chroniques/writer_02.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_02_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_03",
+    "card": "/assets/images/chroniques/writer_03.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_03_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_04",
+    "card": "/assets/images/chroniques/writer_04.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_04_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_05",
+    "card": "/assets/images/chroniques/writer_05.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_05_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_06",
+    "card": "/assets/images/chroniques/writer_06.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_06_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_07",
+    "card": "/assets/images/chroniques/writer_07.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_07_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_08",
+    "card": "/assets/images/chroniques/writer_08.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_08_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_09",
+    "card": "/assets/images/chroniques/writer_09.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_09_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  },
+  {
+    "id": "writer_10",
+    "card": "/assets/images/chroniques/writer_10.jpg",
+    "cardDimensions": "1080x1350",
+    "article": "/assets/images/chroniques/writer_10_wide.jpg",
+    "articleDimensions": "1920x1080",
+    "style": "Seamless neutral B&W writer portrait on solid deep Matya plum-mauve backdrop (#3A1028)"
+  }
+]

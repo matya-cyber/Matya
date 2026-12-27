@@ -222,7 +222,7 @@ export const ChroniqueReaderModal: React.FC<{
       aria-label={chronique.title}
     >
       <div
-        className="bg-[#FAF8F9] w-full max-w-2xl max-h-[90vh] rounded-xl overflow-hidden flex flex-col border border-[#E6DCE2] shadow-2xl"
+        className="bg-[#FAF8F9] w-full max-w-3xl max-h-[90vh] rounded-xl overflow-hidden flex flex-col border border-[#E6DCE2] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 border-b border-[#E6DCE2] bg-white flex items-center justify-between">
@@ -241,23 +241,44 @@ export const ChroniqueReaderModal: React.FC<{
           </button>
         </div>
 
-        <div className="overflow-y-auto p-6 sm:p-10">
-          <h2
-            className="text-3xl sm:text-4xl font-bold text-[#210C17] leading-snug"
-            style={{ fontFamily: 'var(--font-editorial)' }}
-          >
-            «{chronique.title}»
-          </h2>
-
-          <div className="mt-5 pb-5 border-b border-[#E6DCE2] flex items-center gap-3">
-            <span className="h-11 w-11 rounded-full matya-gradient text-white text-sm font-extrabold flex items-center justify-center shrink-0">
-              {chronique.authorInitials}
-            </span>
-            <div>
-              <p className="text-sm font-bold text-[#210C17]">{chronique.author}</p>
-              <p className="text-xs text-[#6E5663]">{chronique.authorRole}</p>
+        <div className="overflow-y-auto">
+          {(chronique.articleImage || chronique.image) && (
+            <div className="relative w-full aspect-[16/9] bg-[#340E24] overflow-hidden">
+              <img
+                src={chronique.articleImage || chronique.image}
+                alt={`${chronique.author} - ${chronique.columnName}`}
+                className="w-full h-full object-cover object-center"
+              />
             </div>
-          </div>
+          )}
+
+          <div className="p-6 sm:p-10">
+            <h2
+              className="text-3xl sm:text-4xl font-bold text-[#210C17] leading-snug"
+              style={{ fontFamily: 'var(--font-editorial)' }}
+            >
+              «{chronique.title}»
+            </h2>
+
+            <div className="mt-5 pb-5 border-b border-[#E6DCE2] flex items-center gap-3.5">
+              {chronique.image ? (
+                <div className="w-14 aspect-[4/5] rounded-lg overflow-hidden bg-[#340E24] border border-[#E6DCE2] shrink-0">
+                  <img
+                    src={chronique.image}
+                    alt={chronique.author}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <span className="h-11 w-11 rounded-full matya-gradient text-white text-sm font-extrabold flex items-center justify-center shrink-0">
+                  {chronique.authorInitials}
+                </span>
+              )}
+              <div>
+                <p className="text-sm font-bold text-[#210C17]">{chronique.author}</p>
+                <p className="text-xs text-[#6E5663]">{chronique.authorRole}</p>
+              </div>
+            </div>
 
           <blockquote
             className="my-6 py-4 border-b border-[#E6DCE2] text-xl text-[#8C072F] leading-relaxed font-bold"
@@ -270,6 +291,7 @@ export const ChroniqueReaderModal: React.FC<{
             {chronique.body.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+          </div>
           </div>
         </div>
       </div>

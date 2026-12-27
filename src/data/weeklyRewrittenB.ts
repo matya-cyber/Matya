@@ -682,7 +682,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'وش',
     date: '27 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.chr1,
+    image: '/assets/images/chroniques/writer_01.jpg',
+    articleImage: '/assets/images/chroniques/writer_01_wide.jpg',
     excerpt: 'في الأسبوع الأخير من السنة، لا نحتاج إلى قوائم أهداف مثالية، بل إلى وقفة صادقة نراجع فيها ما منحنا السكينة وما استنزف طاقتنا.',
     pullQuote: 'ليس الإنجاز أن نركض أسرع نحو العام الجديد، بل أن ندخله بقلب أخف وخطوة أوضح.',
     body: [
@@ -704,7 +705,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'نع',
     date: '26 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.soc1,
+    image: '/assets/images/chroniques/writer_02.jpg',
+    articleImage: '/assets/images/chroniques/writer_02_wide.jpg',
     excerpt: 'في عالم يمجّد الصخب، تصنع النساء تحولات عميقة داخل الجامعات والمختبرات والجمعيات بتراكم صبور ومستمر.',
     pullQuote: 'أعمق التغييرات الاجتماعية لا تُحدث ضجيجاً عند ولادتها، لكنها تترك أثراً لا يُمحى.',
     body: [
@@ -726,7 +728,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'نت',
     date: '25 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.fash1,
+    image: '/assets/images/chroniques/writer_03.jpg',
+    articleImage: '/assets/images/chroniques/writer_03_wide.jpg',
     excerpt: 'كل تطور في قصة القفطان وأقمشته يحكي تحوّلاً في دور المرأة المغربية وإيقاع حضورها في الفضاء العام.',
     pullQuote: 'الثوب الأصيل ليس حنيناً إلى الماضي، بل حوار يومي بين الذاكرة والجرأة.',
     body: [
@@ -748,7 +751,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'تأ',
     date: '25 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.ama1,
+    image: '/assets/images/chroniques/writer_04.jpg',
+    articleImage: '/assets/images/chroniques/writer_04_wide.jpg',
     excerpt: 'ليست الزربية والفضة وتيفيناغ بقايا أمسٍ بعيد، بل مفردات بصرية قادرة على إلهام العمارة والفن الرقمي المعاصر.',
     pullQuote: 'ما نرعاه بحب اليوم سيصبح مصدر فخر للأجيال التي لم تولد بعد.',
     body: [
@@ -770,7 +774,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'مب',
     date: '24 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.chr2,
+    image: '/assets/images/chroniques/writer_05.jpg',
+    articleImage: '/assets/images/chroniques/writer_05_wide.jpg',
     excerpt: 'حين نصمم بيوتنا كي نعيش فيها فعلاً لا كي نصوّرها للشاشات، تتغير جودة أمسياتنا وعلاقاتنا.',
     pullQuote: 'الأناقة الحقيقية للبيت هي أن تشعر بالراحة منذ اللحظة التي تخلع فيها معطفك.',
     body: [
@@ -792,7 +797,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'سب',
     date: '24 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.art1,
+    image: '/assets/images/chroniques/writer_06.jpg',
+    articleImage: '/assets/images/chroniques/writer_06_wide.jpg',
     excerpt: 'عودة الروايات العائلية وأدب الرحلات تكشف عن رغبة جماعية في نصوص دافئة تمنحنا مساحة للتأمل.',
     pullQuote: 'الكتاب الصادق لا يقدّم إجابات جاهزة، بل يعلّمنا كيف نطرح أسئلة أجمل.',
     body: [
@@ -814,7 +820,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'يم',
     date: '23 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.art2,
+    image: '/assets/images/chroniques/writer_07.jpg',
+    articleImage: '/assets/images/chroniques/writer_07_wide.jpg',
     excerpt: 'في قاعة مظلمة نشارك غرباء تماماً نفس الدمعة ونفس الابتسامة، وهي تجربة إنسانية لا تعوّضها الشاشات الصغيرة.',
     pullQuote: 'أجمل الأفلام هي التي نظل نفكر في مشهدها الأخير بعد خروجنا إلى الشارع.',
     body: [
@@ -836,7 +843,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'سف',
     date: '23 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.fash2,
+    image: '/assets/images/chroniques/writer_08.jpg',
+    articleImage: '/assets/images/chroniques/writer_08_wide.jpg',
     excerpt: 'التوقف عن مطاردة العشرات من المستحضرات القاسية هو أول خطوة لاستعادة إشراقة صحية ومستدامة.',
     pullQuote: 'البشرة المشرقة لا تحتاج إلى قناع، بل إلى استماع وراحة وترطيب نقي.',
     body: [
@@ -858,7 +866,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'فل',
     date: '22 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.life2,
+    image: '/assets/images/chroniques/writer_09.jpg',
+    articleImage: '/assets/images/chroniques/writer_09_wide.jpg',
     excerpt: 'كل وصفة نعدّها في الشتاء تحمل معها صوتاً قديماً ورائحة خبز طازج وعناقاً عائلياً دافئاً.',
     pullQuote: 'الطبخ الصادق هو أبسط لغة للحب حين تعجز الكلمات.',
     body: [
@@ -880,7 +889,8 @@ export const WEEKLY_CHRONIQUES: (ChroniqueItem & { image: string })[] = [
     authorInitials: 'كب',
     date: '21 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
-    image: VERTICAL_IMAGES.life1,
+    image: '/assets/images/chroniques/writer_10.jpg',
+    articleImage: '/assets/images/chroniques/writer_10_wide.jpg',
     excerpt: 'الاهتمام بالصحة النفسية لا يبدأ فقط وقت الأزمة، بل عبر فواصل صغيرة نمنحها لأنفسنا كل صباح.',
     pullQuote: 'السكينة لا تنتظر أن تنتهي المهام، بل تولد حين تتنفسين بوعي وسط اليوم.',
     body: [

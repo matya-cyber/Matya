@@ -431,6 +431,8 @@ export const ARCHIVE_EXTRA_CHRONIQUES: (ChroniqueItem & { archiveMonth: string }
     date: '18 نوفمبر 2026',
     archiveMonth: 'نوفمبر 2026',
     readTime: '4 دقائق قراءة',
+    image: '/assets/images/chroniques/writer_01.jpg',
+    articleImage: '/assets/images/chroniques/writer_01_wide.jpg',
     excerpt: 'النجاح الحقيقي لا يُقاس بحجم التصفيق العابر، بل بالأثر الصادق الذي تتركه الكلمة أو المبادرة في نفوس الناس.',
     pullQuote: 'القيمة الحقيقية للأعمال تظهر في هدوء الذاكرة بعد انتهاء العرض.',
     body: [
@@ -452,6 +454,8 @@ export const ARCHIVE_EXTRA_CHRONIQUES: (ChroniqueItem & { archiveMonth: string }
     date: '06 أكتوبر 2026',
     archiveMonth: 'أكتوبر 2026',
     readTime: '4 دقائق قراءة',
+    image: '/assets/images/chroniques/writer_04.jpg',
+    articleImage: '/assets/images/chroniques/writer_04_wide.jpg',
     excerpt: 'تعدد اللغات والثقافات في شمال إفريقيا ليس عائقاً أمام التفاهم، بل ثراءً إنسانياً يوسع أفق الخيال.',
     pullQuote: 'كل لغة نحفظها هي نافذة جديدة نطل منها على العالم.',
     body: [

@@ -63,6 +63,7 @@ export interface ChroniqueItem {
   pullQuote: string;
   body: string[];
   image?: string;
+  articleImage?: string;
 }
 
 export interface WeatherCity {
@@ -815,6 +816,8 @@ export const CHRONIQUES: ChroniqueItem[] = [
     authorInitials: 'وش',
     date: '19 ديسمبر 2026',
     readTime: '4 دقائق قراءة',
+    image: '/assets/images/chroniques/writer_01.jpg',
+    articleImage: '/assets/images/chroniques/writer_01_wide.jpg',
     excerpt:
       'في خضم السيل المتواصل من العناوين المتسارعة، تبدو الجملة الهادئة الصادقة فعل مقاومة حقيقياً يعيد للقارئ متعة التفكير.',
     pullQuote: 'ليس كل ما يصرخ عالياً يستحق انتباهنا؛ أعمق الحقائق تُهمَس بهدوء على هامش الضجيج.',
@@ -836,6 +839,8 @@ export const CHRONIQUES: ChroniqueItem[] = [
     authorInitials: 'نع',
     date: '17 ديسمبر 2026',
     readTime: '5 دقائق قراءة',
+    image: '/assets/images/chroniques/writer_02.jpg',
+    articleImage: '/assets/images/chroniques/writer_02_wide.jpg',
     excerpt:
       'الأرصفة المضاءة، الحدائق المفتوحة، والمقاهي الهادئة ليست تفاصيل تجميلية، بل شروط أساسية للعدالة في الفضاء العام.',
     pullQuote: 'المدينة الصديقة للنساء هي بالضرورة مدينة أكثر إنسانية وأماناً للجميع.',
@@ -858,6 +863,8 @@ export const CHRONIQUES: ChroniqueItem[] = [
     authorInitials: 'نت',
     date: '15 ديسمبر 2026',
     readTime: '3 دقائق قراءة',
+    image: '/assets/images/chroniques/writer_03.jpg',
+    articleImage: '/assets/images/chroniques/writer_03_wide.jpg',
     excerpt:
       'بعيداً عن ملاحقة الصيحات العابرة، تبدأ الأناقة الحقيقية من معرفة ما يليق بحركتنا ومزاجنا وقصتنا الشخصية.',
     pullQuote: 'الثوب الجميل لا يخفي الشخصية، بل يوسع المسافة كي يتحدث حضورك بثقة.',
@@ -880,6 +887,8 @@ export const CHRONIQUES: ChroniqueItem[] = [
     authorInitials: 'تأ',
     date: '13 ديسمبر 2026',
     readTime: '5 دقائق قراءة',
+    image: '/assets/images/chroniques/writer_04.jpg',
+    articleImage: '/assets/images/chroniques/writer_04_wide.jpg',
     excerpt:
       'التراث ليس قطعة محفوظة خلف الزجاج، بل نبع حي يغذي التصميم والموسيقى والأدب بألوان وأسئلة متجددة.',
     pullQuote: 'الذاكرة التي نحكيها لأبنائنا بلغة العصر لا تشيخ أبداً.',
