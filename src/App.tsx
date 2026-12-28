@@ -8,10 +8,11 @@ import {
   ALL_ARTICLES,
   Article,
   ARTICLES_BY_SECTION,
+  CHRONIQUES,
   ChroniqueItem,
   VideoItem,
 } from './data/matyaData';
-import { ARCHIVE_EXTRA_ARTICLES } from './data/archiveExtras';
+import { ARCHIVE_EXTRA_ARTICLES, ARCHIVE_EXTRA_CHRONIQUES } from './data/archiveExtras';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { SectionBlock } from './components/SectionBlock';
@@ -44,16 +45,48 @@ const VALID_PAGES: PageKey[] = [
   'chroniques',
 ];
 
-const parseHashPage = (): PageKey => {
+const getAllArticlesPool = (): Article[] => [
+  ...ALL_ARTICLES,
+  ...Object.values(ARCHIVE_EXTRA_ARTICLES).flat(),
+];
+
+const getAllChroniquesPool = (): ChroniqueItem[] => [
+  ...CHRONIQUES,
+  ...ARCHIVE_EXTRA_CHRONIQUES,
+];
+
+const parseHashRoute = (): {
+  page: PageKey;
+  articleId: string | null;
+  chroniqueId: string | null;
+} => {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (VALID_PAGES.includes(raw as PageKey)) {
-    return raw as PageKey;
+  const articleMatch = raw.match(/^article\/([^/?#]+)/);
+  if (articleMatch) {
+    return { page: 'la-une', articleId: decodeURIComponent(articleMatch[1]), chroniqueId: null };
   }
-  return 'la-une';
+  const chroniqueMatch = raw.match(/^chronique\/([^/?#]+)/);
+  if (chroniqueMatch) {
+    return { page: 'la-une', articleId: null, chroniqueId: decodeURIComponent(chroniqueMatch[1]) };
+  }
+  if (VALID_PAGES.includes(raw as PageKey)) {
+    return { page: raw as PageKey, articleId: null, chroniqueId: null };
+  }
+  return { page: 'la-une', articleId: null, chroniqueId: null };
 };
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageKey>(() => parseHashPage());
+  const [activePage, setActivePage] = useState<PageKey>(() => {
+    const parsed = parseHashRoute();
+    if (parsed.articleId) {
+      const found = getAllArticlesPool().find((a) => a.id === parsed.articleId);
+      if (found && VALID_PAGES.includes(found.section as PageKey)) {
+        return found.section as PageKey;
+      }
+    }
+    if (parsed.chroniqueId) return 'chroniques';
+    return parsed.page;
+  });
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -63,8 +96,18 @@ export default function App() {
     }
   });
 
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
-  const [selectedChronique, setSelectedChronique] = useState<ChroniqueItem | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(() => {
+    const parsed = parseHashRoute();
+    return parsed.articleId
+      ? getAllArticlesPool().find((a) => a.id === parsed.articleId) || null
+      : null;
+  });
+  const [selectedChronique, setSelectedChronique] = useState<ChroniqueItem | null>(() => {
+    const parsed = parseHashRoute();
+    return parsed.chroniqueId
+      ? getAllChroniquesPool().find((c) => c.id === parsed.chroniqueId) || null
+      : null;
+  });
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
@@ -80,10 +123,25 @@ export default function App() {
     }
   }, [savedIds]);
 
-  /* Sync browser back/forward buttons with hash routes */
+  /* Sync browser back/forward buttons & pasted deep links with hash routes */
   useEffect(() => {
     const onHashChange = () => {
-      setActivePage(parseHashPage());
+      const parsed = parseHashRoute();
+      if (parsed.articleId) {
+        const found = getAllArticlesPool().find((a) => a.id === parsed.articleId) || null;
+        setSelectedArticle(found);
+        setSelectedChronique(null);
+        return;
+      }
+      if (parsed.chroniqueId) {
+        const found = getAllChroniquesPool().find((c) => c.id === parsed.chroniqueId) || null;
+        setSelectedChronique(found);
+        setSelectedArticle(null);
+        return;
+      }
+      setSelectedArticle(null);
+      setSelectedChronique(null);
+      setActivePage(parsed.page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -114,10 +172,39 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSelectArticle = (article: Article) => {
+    setSelectedArticle(article);
+    setSelectedChronique(null);
+    const nextHash = `#/article/${encodeURIComponent(article.id)}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  };
+
+  const handleCloseArticle = () => {
+    setSelectedArticle(null);
+    const restoreHash = activePage === 'la-une' ? '#/' : `#/${activePage}`;
+    window.history.replaceState(null, '', restoreHash);
+  };
+
+  const handleSelectChronique = (chronique: ChroniqueItem) => {
+    setSelectedChronique(chronique);
+    setSelectedArticle(null);
+    const nextHash = `#/chronique/${encodeURIComponent(chronique.id)}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  };
+
+  const handleCloseChronique = () => {
+    setSelectedChronique(null);
+    const restoreHash = activePage === 'la-une' ? '#/' : `#/${activePage}`;
+    window.history.replaceState(null, '', restoreHash);
+  };
+
   const handleOpenArticleById = (id: string) => {
-    const extrasFlat = Object.values(ARCHIVE_EXTRA_ARTICLES).flat();
-    const found = [...ALL_ARTICLES, ...extrasFlat].find((a) => a.id === id);
-    if (found) setSelectedArticle(found);
+    const found = getAllArticlesPool().find((a) => a.id === id);
+    if (found) handleSelectArticle(found);
   };
 
   return (
@@ -137,7 +224,7 @@ export default function App() {
           <>
             {/* 1. La une (الواجهة) — Full width hero */}
             <HeroSection
-              onSelectArticle={setSelectedArticle}
+              onSelectArticle={handleSelectArticle}
               savedIds={savedIds}
               onToggleSave={handleToggleSave}
             />
@@ -152,7 +239,7 @@ export default function App() {
                     sectionKey="celebrities"
                     articles={ARTICLES_BY_SECTION.celebrities}
                     variant="featured-split"
-                    onSelectArticle={setSelectedArticle}
+                    onSelectArticle={handleSelectArticle}
                     savedIds={savedIds}
                     onToggleSave={handleToggleSave}
                     onViewAll={(key) => handleNavigate(key)}
@@ -162,7 +249,7 @@ export default function App() {
                     sectionKey="society"
                     articles={ARTICLES_BY_SECTION.society}
                     variant="featured-split"
-                    onSelectArticle={setSelectedArticle}
+                    onSelectArticle={handleSelectArticle}
                     savedIds={savedIds}
                     onToggleSave={handleToggleSave}
                     onViewAll={(key) => handleNavigate(key)}
@@ -172,7 +259,7 @@ export default function App() {
                     sectionKey="art-culture"
                     articles={ARTICLES_BY_SECTION['art-culture']}
                     variant="featured-split"
-                    onSelectArticle={setSelectedArticle}
+                    onSelectArticle={handleSelectArticle}
                     savedIds={savedIds}
                     onToggleSave={handleToggleSave}
                     onViewAll={(key) => handleNavigate(key)}
@@ -200,7 +287,7 @@ export default function App() {
                     sectionKey="fashion-beauty"
                     articles={ARTICLES_BY_SECTION['fashion-beauty']}
                     variant="featured-split"
-                    onSelectArticle={setSelectedArticle}
+                    onSelectArticle={handleSelectArticle}
                     savedIds={savedIds}
                     onToggleSave={handleToggleSave}
                     onViewAll={(key) => handleNavigate(key)}
@@ -210,7 +297,7 @@ export default function App() {
                     sectionKey="amazigh"
                     articles={ARTICLES_BY_SECTION.amazigh}
                     variant="amazigh-feature"
-                    onSelectArticle={setSelectedArticle}
+                    onSelectArticle={handleSelectArticle}
                     savedIds={savedIds}
                     onToggleSave={handleToggleSave}
                     onViewAll={(key) => handleNavigate(key)}
@@ -220,7 +307,7 @@ export default function App() {
                     sectionKey="lifestyle"
                     articles={ARTICLES_BY_SECTION.lifestyle}
                     variant="featured-split"
-                    onSelectArticle={setSelectedArticle}
+                    onSelectArticle={handleSelectArticle}
                     savedIds={savedIds}
                     onToggleSave={handleToggleSave}
                     onViewAll={(key) => handleNavigate(key)}
@@ -234,14 +321,14 @@ export default function App() {
             </div>
 
             {/* 5. Chroniques (أعمدة ومقالات) — Full width editorial columns */}
-            <ChroniquesSection onSelectChronique={setSelectedChronique} />
+            <ChroniquesSection onSelectChronique={handleSelectChronique} />
           </>
         ) : (
           <CategoryPage
             pageKey={activePage}
             onBackHome={() => handleNavigate('la-une')}
-            onSelectArticle={setSelectedArticle}
-            onSelectChronique={setSelectedChronique}
+            onSelectArticle={handleSelectArticle}
+            onSelectChronique={handleSelectChronique}
             onSelectVideo={setSelectedVideo}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
@@ -260,15 +347,17 @@ export default function App() {
           article={selectedArticle}
           isSaved={savedIds.includes(selectedArticle.id)}
           onToggleSave={handleToggleSave}
-          onClose={() => setSelectedArticle(null)}
-          onSelectArticle={setSelectedArticle}
+          onClose={handleCloseArticle}
+          onSelectArticle={handleSelectArticle}
+          onLinkCopied={() => showToast('تم نسخ رابط المقال')}
         />
       )}
 
       {selectedChronique && (
         <ChroniqueReaderModal
           chronique={selectedChronique}
-          onClose={() => setSelectedChronique(null)}
+          onClose={handleCloseChronique}
+          onLinkCopied={() => showToast('تم نسخ رابط العمود')}
         />
       )}
 
@@ -282,9 +371,9 @@ export default function App() {
       {searchOpen && (
         <SearchOverlay
           onClose={() => setSearchOpen(false)}
-          onSelectArticle={setSelectedArticle}
+          onSelectArticle={handleSelectArticle}
           onSelectVideo={setSelectedVideo}
-          onSelectChronique={setSelectedChronique}
+          onSelectChronique={handleSelectChronique}
         />
       )}
 
@@ -292,7 +381,7 @@ export default function App() {
         <SavedDrawer
           savedIds={savedIds}
           onClose={() => setSavedOpen(false)}
-          onSelectArticle={setSelectedArticle}
+          onSelectArticle={handleSelectArticle}
           onRemove={(id) => {
             setSavedIds((prev) => prev.filter((item) => item !== id));
             showToast('تمت إزالة المقال من المحفوظات');

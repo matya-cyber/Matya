@@ -36,6 +36,7 @@ export interface Article {
   featured?: boolean;
   body: string[];
   pullQuote?: string;
+  gallery?: { src: string; alt: string }[];
 }
 
 export interface VideoItem {

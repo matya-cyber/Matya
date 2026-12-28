@@ -5,8 +5,8 @@ import {
   Clock,
   ExternalLink,
   Eye,
+  Link2,
   Search,
-  Share2,
   Trash2,
   X,
   Youtube,
@@ -38,29 +38,51 @@ const useEscapeKey = (onClose: () => void) => {
   }, [onClose]);
 };
 
+const buildShareUrl = (type: 'article' | 'chronique', id: string) =>
+  `${window.location.origin}${window.location.pathname}#/${type}/${encodeURIComponent(id)}`;
+
+const copyToClipboard = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      // ignore fallback errors
+    }
+    document.body.removeChild(ta);
+  }
+};
+
 export const ArticleReaderModal: React.FC<{
   article: Article;
   isSaved: boolean;
   onToggleSave: (id: string) => void;
   onClose: () => void;
   onSelectArticle: (article: Article) => void;
-}> = ({ article, isSaved, onToggleSave, onClose, onSelectArticle }) => {
+  onLinkCopied?: () => void;
+}> = ({ article, isSaved, onToggleSave, onClose, onSelectArticle, onLinkCopied }) => {
   useEscapeKey(onClose);
   const [fontScale, setFontScale] = useState<'normal' | 'large'>('normal');
   const [copied, setCopied] = useState(false);
+
+  const shareUrl = buildShareUrl('article', article.id);
 
   const related = ALL_ARTICLES.filter(
     (a) => a.id !== article.id && a.section === article.section
   ).slice(0, 2);
 
   const handleShare = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-    } catch {
-      // clipboard fallback
-    }
+    await copyToClipboard(shareUrl);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    onLinkCopied?.();
+    setTimeout(() => setCopied(false), 2200);
   };
 
   return (
@@ -94,10 +116,16 @@ export const ArticleReaderModal: React.FC<{
             <button
               type="button"
               onClick={handleShare}
-              className="h-8 w-8 rounded-md flex items-center justify-center text-[#6E5663] hover:bg-[#F3EEF1] hover:text-[#210C17] cursor-pointer"
+              title={shareUrl}
+              className={`h-8 px-2.5 rounded-md inline-flex items-center gap-1.5 text-xs font-bold border cursor-pointer transition-colors ${
+                copied
+                  ? 'border-[#BA0055] bg-[#FDF2F7] text-[#BA0055]'
+                  : 'border-[#E6DCE2] text-[#210C17] hover:bg-[#F3EEF1]'
+              }`}
               aria-label="نسخ رابط المقال"
             >
-              {copied ? <Check className="w-4 h-4 text-[#BA0055]" /> : <Share2 className="w-4 h-4" />}
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{copied ? 'تم النسخ' : 'نسخ الرابط'}</span>
             </button>
             <button
               type="button"
@@ -177,6 +205,36 @@ export const ArticleReaderModal: React.FC<{
             ))}
           </div>
 
+          {article.gallery && article.gallery.length > 0 && (
+            <section className="mt-8 pt-6 border-t border-[#E6DCE2]" aria-label="معرض صور الحدث">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="inline-block w-2 h-2 rotate-45 bg-[#BA0055]" aria-hidden="true" />
+                <h3 className="text-sm font-extrabold text-[#210C17]">
+                  صور من الحدث
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {article.gallery.map((photo, idx) => (
+                  <figure
+                    key={photo.src + idx}
+                    className="bg-[#FAF8F9] border border-[#E6DCE2] rounded-lg overflow-hidden"
+                  >
+                    <EditorialImage
+                      src={photo.src}
+                      alt={photo.alt}
+                      aspectClassName="aspect-[16/9] w-full"
+                      imgClassName="object-cover object-center"
+                      tone={article.accentTone}
+                    />
+                    <figcaption className="px-3 py-2 text-[11px] leading-relaxed text-[#6E5663]">
+                      {photo.alt}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
           {related.length > 0 && (
             <div className="mt-10 pt-6 border-t border-[#E6DCE2]">
               <h3 className="text-sm font-extrabold text-[#210C17] mb-4">
@@ -210,8 +268,18 @@ export const ArticleReaderModal: React.FC<{
 export const ChroniqueReaderModal: React.FC<{
   chronique: ChroniqueItem;
   onClose: () => void;
-}> = ({ chronique, onClose }) => {
+  onLinkCopied?: () => void;
+}> = ({ chronique, onClose, onLinkCopied }) => {
   useEscapeKey(onClose);
+  const [copied, setCopied] = useState(false);
+  const shareUrl = buildShareUrl('chronique', chronique.id);
+
+  const handleCopyLink = async () => {
+    await copyToClipboard(shareUrl);
+    setCopied(true);
+    onLinkCopied?.();
+    setTimeout(() => setCopied(false), 2200);
+  };
 
   return (
     <div
@@ -225,20 +293,36 @@ export const ChroniqueReaderModal: React.FC<{
         className="bg-[#FAF8F9] w-full max-w-3xl max-h-[90vh] rounded-xl overflow-hidden flex flex-col border border-[#E6DCE2] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-[#E6DCE2] bg-white flex items-center justify-between">
-          <div className="text-xs font-semibold text-[#8C072F]">
+        <div className="px-6 py-4 border-b border-[#E6DCE2] bg-white flex items-center justify-between gap-3">
+          <div className="text-xs font-semibold text-[#8C072F] truncate">
             <span>{chronique.columnName}</span>
             <span aria-hidden="true" className="mx-2 text-[#C8B4BE]">·</span>
             <span className="text-[#6E5663] font-normal">{chronique.date}</span>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="إغلاق المقال"
-            className="h-8 w-8 rounded-md flex items-center justify-center hover:bg-[#F3EEF1] cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              title={shareUrl}
+              className={`h-8 px-2.5 rounded-md inline-flex items-center gap-1.5 text-xs font-bold border cursor-pointer transition-colors ${
+                copied
+                  ? 'border-[#BA0055] bg-[#FDF2F7] text-[#BA0055]'
+                  : 'border-[#E6DCE2] text-[#210C17] hover:bg-[#F3EEF1]'
+              }`}
+              aria-label="نسخ رابط العمود"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{copied ? 'تم النسخ' : 'نسخ الرابط'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="إغلاق المقال"
+              className="h-8 w-8 rounded-md flex items-center justify-center hover:bg-[#F3EEF1] cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div className="overflow-y-auto">
